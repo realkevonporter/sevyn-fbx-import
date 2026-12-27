@@ -16,6 +16,8 @@
 //! that proves the interface and never crashes the cook on malformed input
 //! (fuzz-style tests included). No Autodesk SDK, no EULA.
 
+pub mod usd_skin;
+
 pub mod inflate;
 
 #[derive(Clone, Debug, PartialEq)]
