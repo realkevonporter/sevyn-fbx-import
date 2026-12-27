@@ -1,0 +1,8 @@
+[package]
+name = "sevyn-fbx-import"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Open FBX import: binary + ASCII FBX parser subset (meshes, skinning, animation) with per-asset fidelity report. No Autodesk SDK."
+
+[dependencies]

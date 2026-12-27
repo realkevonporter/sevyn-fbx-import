@@ -11,7 +11,7 @@ Open FBX import via ufbx, replacing the Autodesk FBX SDK — faster, determinist
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** Autodesk FBX SDK
-**Status:** Adopted (ufbx) — Sevyn Engine integration planned
+**Status:** Building — own FBX parser subset implemented with fidelity reports; ufbx adoption still the plan behind the same interface
 
 ## Better, measurably
 
@@ -22,6 +22,23 @@ Open FBX import via ufbx, replacing the Autodesk FBX SDK — faster, determinist
 ## Approach
 
 Adopt [ufbx](https://github.com/ufbx/ufbx) (MIT/Unlicense) — the same open parser Blender and Godot moved to — behind Sevyn Engine's cook pipeline, with a fidelity report per asset (what was imported, converted, or dropped, and why). Writing our own parser would be sovereignty theater; adopting a genuinely open, better library satisfies the principle. USD (OpenUSD, modified Apache-2.0) and glTF are first-class alongside FBX.
+
+## Implemented increment (2026-12-26)
+
+From-scratch FBX parser in `src/lib.rs`: binary FBX (7100-7700, 32/64-bit
+node headers, zlib-compressed arrays via our own DEFLATE decoder in
+`src/inflate.rs`, verified against real zlib output) and ASCII FBX.
+Extracts meshes (positions, fan-triangulated polygons, normals, UVs),
+skin clusters (indices, weights, bind matrices) and animation curves
+(key times/values, sampling). Every import returns a fidelity report
+naming imported counts and dropped object types — try
+`cargo run --example fbx_report -- model.fbx`.
+
+Malformed input never crashes the cook: truncation/byte-flip fuzz tests
+over both fixtures are in CI. Honest limits: subset, not ufbx — no
+NURBS/patch, no blend-shape extraction yet, materials by name only, no
+FBX export (the trailing axis). Adopting ufbx (MIT/Unlicense) behind this
+fidelity-report interface remains the spec plan.
 
 ## Proof criteria
 
