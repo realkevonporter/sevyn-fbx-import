@@ -72,6 +72,17 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): USD import, skinning, blendshapes, animation fidelity
+
+`src/usd_skin.rs` — original USDA parser (Mesh/Skeleton/SkelRoot, points,
+faceVertexCounts/Indices fan triangulation, normals, primvars:st, skinning
+primvars, bindTransforms, point timeSamples; unsupported prims named as
+dropped in the fidelity report, USDC binary explicitly not claimed), CPU
+linear-blend skinning, blendshape evaluation, skin-weight audit + prune to 4
+influences with dropped-mass reporting, and Catmull-Rom/Hermite animation
+sampling: max error vs a true sine 0.04894 (linear) -> 0.00426 (Hermite),
+11.5x better at 10 Hz keys. 11 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
